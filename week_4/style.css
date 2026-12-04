@@ -1,0 +1,549 @@
+/* Shared colours and the corner radius for the dashboard. */
+:root {
+  --canvas: #f5f4f7;
+  --paper: #ffffff;
+  --ink: #241d30;
+  --muted: #625b6c;
+  --line: #dedbe4;
+  --plum: #2f223d;
+  --rail: #251b30;
+  --apricot: #ffb99d;
+  --track: #584963;
+  --radius: 1rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  display: grid;
+  grid-template-columns: clamp(11rem, 16vw, 14rem) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+:focus-visible { outline: 3px solid #8758b2; outline-offset: 3px; }
+main [id] { scroll-margin-top: 1rem; }
+
+/* The sidebar. Its ticket-shaped mark is drawn with CSS. */
+.sidebar {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1.55rem .85rem;
+  background: var(--rail);
+  color: #fff;
+}
+
+.sidebar > strong {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: 0 .4rem 1.35rem;
+  padding: .2rem 0 1.4rem;
+  border-bottom: 1px solid #483b52;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.sidebar > strong::before {
+  content: "";
+  flex: 0 0 1.8rem;
+  height: 1.22rem;
+  border-radius: .22rem;
+  transform: rotate(-12deg);
+  background:
+    radial-gradient(circle at left center, var(--rail) 0 2px, transparent 3px),
+    radial-gradient(circle at right center, var(--rail) 0 2px, transparent 3px),
+    repeating-linear-gradient(to bottom, var(--rail) 0 2px, transparent 2px 4px)
+      69% center / 1.5px 70% no-repeat,
+    var(--apricot);
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 2.75rem;
+  padding: .65rem .85rem;
+  border-radius: .6rem;
+  color: #e1d9e8;
+  font-size: .94rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.sidebar a::before {
+  content: "";
+  flex: 0 0 .95rem;
+  height: .95rem;
+}
+
+/* Each icon describes the destination of its link. */
+.sidebar a[href="#overview"]::before {
+  background:
+    linear-gradient(currentColor, currentColor) top left / 42% 42%,
+    linear-gradient(currentColor, currentColor) top right / 42% 42%,
+    linear-gradient(currentColor, currentColor) bottom left / 42% 42%,
+    linear-gradient(currentColor, currentColor) bottom right / 42% 42%;
+  background-repeat: no-repeat;
+}
+.sidebar a[href="#statistics"]::before {
+  background:
+    linear-gradient(currentColor, currentColor) left bottom / 23% 48%,
+    linear-gradient(currentColor, currentColor) center bottom / 23% 95%,
+    linear-gradient(currentColor, currentColor) right bottom / 23% 72%;
+  background-repeat: no-repeat;
+}
+.sidebar a[href="#bookings"]::before {
+  height: .74rem;
+  border: 1.5px solid currentColor;
+  border-radius: .17rem;
+  background: repeating-linear-gradient(to bottom, currentColor 0 2px, transparent 2px 4px)
+    70% center / 1px 80% no-repeat;
+}
+.sidebar a[href="#activity"]::before {
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor, currentColor) 47% 28% / 1.5px 40%,
+    linear-gradient(currentColor, currentColor) 65% 59% / 28% 1.5px;
+  background-repeat: no-repeat;
+}
+
+.sidebar a:hover, .sidebar a:focus-visible { background: #44364e; color: white; }
+.sidebar a:focus-visible { outline-color: var(--apricot); }
+body:not(:has(main :target)) .sidebar a[href="#overview"],
+body:has(#overview:target) .sidebar a[href="#overview"],
+body:has(#statistics:target) .sidebar a[href="#statistics"],
+body:has(#bookings:target) .sidebar a[href="#bookings"],
+body:has(#activity:target) .sidebar a[href="#activity"] {
+  background: #4c3954;
+  box-shadow: inset 3px 0 var(--apricot);
+  color: #fff;
+}
+
+/* The main column stays centred on wide monitors. */
+main {
+  grid-column: 2;
+  grid-row: 1;
+  width: min(100%, 86rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 1.35rem clamp(1.2rem, 2.8vw, 2.8rem) 2.2rem;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.booking-search {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  width: min(100%, 20rem);
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.booking-search::before,
+.booking-search::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.booking-search::before {
+  left: .85rem;
+  bottom: 1rem;
+  width: .68rem;
+  height: .68rem;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+}
+.booking-search::after {
+  left: 1.39rem;
+  bottom: .92rem;
+  width: .4rem;
+  height: 1.5px;
+  transform: rotate(45deg);
+  background: var(--muted);
+}
+.booking-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.65rem;
+  padding: .55rem .8rem .55rem 2.25rem;
+  border: 1px solid #c8c4ce;
+  border-radius: .6rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.35 Inter, system-ui, sans-serif;
+}
+.booking-search input::-webkit-search-cancel-button { cursor: pointer; }
+.booking-search input::placeholder { color: #716a7a; }
+
+.profile {
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  min-height: 2.65rem;
+  padding: .3rem .8rem .3rem .35rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .9rem;
+  cursor: pointer;
+}
+.profile::before {
+  content: "";
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-right: .12rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 38%, #62446e 0 18%, transparent 20%),
+    radial-gradient(ellipse 39% 34% at 50% 94%, #62446e 0 95%, transparent 100%),
+    #e9dcec;
+}
+.profile:hover, .profile:focus-visible { background: #f1eaf3; }
+#profile-info {
+  max-width: min(22rem, 88vw);
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 12px 36px #251b3026;
+  color: var(--ink);
+}
+
+main > h1 {
+  margin: 1.35rem 0 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+main > h1 + p {
+  margin: .45rem 0 1.25rem;
+  color: var(--muted);
+}
+
+/* Grid arranges the four cards. Flexbox lays out each label and number. */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem;
+  margin: 0 0 1.15rem;
+}
+.summary-cards > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .45rem;
+  min-width: 0;
+  min-height: 6.9rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 2px 4px #251b3005;
+}
+.summary-cards dt {
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.summary-cards dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.85rem, 2.5vw, 2.5rem);
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The Tickets sold card borrows the edge and perforation of a paper ticket. */
+.summary-cards > div:first-child {
+  overflow: hidden;
+  padding-right: 2.2rem;
+  border-color: #f0a987;
+  background: var(--apricot);
+}
+.summary-cards > div:first-child dt { color: #553225; }
+.summary-cards > div:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0 .78rem 0 auto;
+  width: .72rem;
+  background:
+    radial-gradient(circle at top center, var(--canvas) 0 4px, transparent 5px),
+    radial-gradient(circle at bottom center, var(--canvas) 0 4px, transparent 5px),
+    repeating-linear-gradient(to bottom, #a76649 0 3px, transparent 3px 7px)
+      center / 1px 100% no-repeat;
+  pointer-events: none;
+}
+.summary-cards > div:hover {
+  border-color: #baabba;
+  box-shadow: 0 7px 18px #251b3015;
+}
+
+/* The two panels share a row when each has at least 21rem of space. */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+}
+
+/* The meters use the values already written in the HTML. */
+.sales-chart {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: .56rem 1.15rem;
+  margin: 0;
+  padding: 1.25rem 1.4rem 1.35rem;
+  border-radius: var(--radius);
+  background: var(--plum);
+  color: #fff;
+}
+.sales-chart figcaption,
+.activity-panel h2, .bookings-panel h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+.sales-chart figcaption {
+  grid-column: 1 / -1;
+  margin: 0 0 .4rem;
+}
+.sales-chart label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  color: #f2eaf5;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.sales-chart label span { color: var(--apricot); font-weight: 650; }
+.sales-chart meter {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: .63rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--track);
+}
+.sales-chart meter::-webkit-meter-bar {
+  height: 100%;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  box-shadow: none;
+}
+.sales-chart meter::-webkit-meter-optimum-value {
+  border-radius: 1rem;
+  background: var(--apricot);
+}
+.sales-chart meter::-moz-meter-bar {
+  border-radius: 1rem;
+  background: var(--apricot);
+}
+
+/* Recent activity is a chronological list. */
+.activity-panel {
+  min-width: 0;
+  margin: 0;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.activity-panel h2 { margin: 0 0 1.1rem; }
+.activity-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.activity-list li {
+  position: relative;
+  margin-left: .26rem;
+  padding: 0 0 1.25rem 1.2rem;
+  border-left: 1px solid #d9cddd;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.55;
+}
+.activity-list li:last-child { padding-bottom: 0; border-color: transparent; }
+.activity-list li::before {
+  content: "";
+  position: absolute;
+  top: .43rem;
+  left: -.29rem;
+  width: .52rem;
+  height: .52rem;
+  border: 2px solid #88768e;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.activity-list li:first-child::before { border-color: #985134; background: var(--apricot); }
+.activity-list time { color: var(--ink); font-weight: 700; }
+
+/* The label stays readable when the table scrolls on a phone. */
+.bookings-panel h2 {
+  margin: 1.15rem 0 0;
+  padding: 1.05rem 1.25rem;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--paper);
+}
+.table-scroll {
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--paper);
+}
+.table-scroll table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.table-scroll :is(th, td) {
+  padding: .72rem 1.25rem;
+  border-bottom: 1px solid #e8e5eb;
+  text-align: left;
+}
+.table-scroll thead { background: #efecf2; color: #51465a; }
+.table-scroll thead th { font-size: .875rem; font-weight: 650; }
+.table-scroll tbody th {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .9rem;
+}
+.table-scroll tr > :nth-child(3) { text-align: right; }
+.table-scroll tbody tr:last-child > * { border-bottom: 0; }
+.table-scroll tbody tr:hover { background: #faf8fc; }
+.table-scroll:focus-visible { outline-offset: -3px; }
+
+.status-paid {
+  display: inline-block;
+  padding: .12rem .62rem;
+  border-radius: 1rem;
+  background: #e1f1e6;
+  color: #23573d;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.dashboard-footer {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  width: min(100%, 86rem);
+  margin-inline: auto;
+  padding: 1rem clamp(1.2rem, 2.8vw, 2.8rem);
+  border-top: 1px solid var(--line);
+  background: var(--canvas);
+  color: var(--muted);
+}
+.dashboard-footer small { font-size: .875rem; }
+.dashboard-footer a { color: var(--plum); text-underline-offset: .18em; }
+
+@media (min-width: 68rem) {
+  .details-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 67.99rem) {
+  .summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 44rem) {
+  body { display: block; }
+  .sidebar {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: .2rem;
+    padding: .85rem 1rem .5rem;
+  }
+  .sidebar > strong {
+    flex-basis: 100%;
+    margin: 0;
+    padding: .1rem .25rem .7rem;
+    border: 0;
+  }
+  .sidebar a {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: .4rem;
+    padding: .45rem .25rem;
+    font-size: .875rem;
+  }
+  main { padding: 1rem 1rem 1.5rem; }
+  .dashboard-header { align-items: flex-end; }
+  .booking-search { flex: 1 1 10rem; }
+  .dashboard-footer { padding-inline: 1rem; }
+}
+
+@media (max-width: 34rem) {
+  .sidebar a::before { display: none; }
+  .profile-role { display: none; }
+  .profile { margin-left: auto; }
+  .booking-search { flex-basis: 12.5rem; }
+  .summary-cards { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .summary-cards > div {
+    flex-direction: row;
+    align-items: center;
+    gap: .7rem;
+    min-height: 4.15rem;
+  }
+  .summary-cards > div:first-child { padding-right: 2.35rem; }
+  .summary-cards dd { font-size: 1.85rem; }
+  .sales-chart { padding: 1.1rem; column-gap: .8rem; }
+}
+
+@keyframes reveal-sales {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sales-chart meter { animation: reveal-sales 750ms ease-out; }
+  .sidebar a, .profile { transition: background-color 160ms ease; }
+  .summary-cards > div { transition: transform 170ms ease, box-shadow 170ms ease; }
+  .summary-cards > div:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sales-chart meter { animation: none; }
+  .sidebar a, .profile, .summary-cards > div { transition: none; }
+  .summary-cards > div:hover { transform: none; }
+}

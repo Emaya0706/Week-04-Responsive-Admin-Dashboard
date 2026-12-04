@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GTA VI Chennai | Event Admin</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav class="sidebar" aria-label="Dashboard">
+      <strong>GTA VI Chennai</strong>
+      <a href="#overview">Overview</a>
+      <a href="#statistics">Statistics</a>
+      <a href="#bookings">Bookings</a>
+      <a href="#activity">Activity</a>
+    </nav>
+
+    <main>
+      <header class="dashboard-header">
+        <label class="booking-search">
+          Search Bookings
+          <input type="search" list="booking-options" placeholder="Name or booking ID">
+        </label>
+        <datalist id="booking-options">
+          <option value="CHN-105" label="Priya"></option>
+          <option value="CHN-104" label="Arun"></option>
+          <option value="CHN-103" label="Meena"></option>
+          <option value="CHN-102" label="Shalini"></option>
+          <option value="CHN-101" label="Emaya"></option>
+          <option value="CHN-100" label="Nila"></option>
+        </datalist>
+        <button class="profile" type="button" popovertarget="profile-info" aria-label="Emay · Organiser">
+          <strong>Emay</strong> <span class="profile-role">· Organiser</span>
+        </button>
+        <p id="profile-info" popover>
+          Emay manages ticket bookings and entry check-ins for GTA VI Chennai.
+        </p>
+      </header>
+
+      <h1 id="overview">Booking Overview</h1>
+      <p>Ticket sales and check-ins for GTA VI Chennai.</p>
+
+      <dl class="summary-cards">
+        <div>
+          <dt>Tickets sold</dt>
+          <dd>120</dd>
+        </div>
+        <div>
+          <dt>Ticket Revenue</dt>
+          <dd>₹12,000</dd>
+        </div>
+        <div>
+          <dt>Tickets Remaining</dt>
+          <dd>80</dd>
+        </div>
+        <div>
+          <dt>Check-ins</dt>
+          <dd>96</dd>
+        </div>
+      </dl>
+
+      <div class="details-grid">
+        <figure id="statistics" class="sales-chart" aria-labelledby="sales-title">
+          <figcaption id="sales-title">Tickets sold this week</figcaption>
+          <label for="sales-mon">Monday <span aria-hidden="true">12</span></label>
+          <meter id="sales-mon" min="0" max="30" value="12">12</meter>
+          <label for="sales-tue">Tuesday <span aria-hidden="true">15</span></label>
+          <meter id="sales-tue" min="0" max="30" value="15">15</meter>
+          <label for="sales-wed">Wednesday <span aria-hidden="true">18</span></label>
+          <meter id="sales-wed" min="0" max="30" value="18">18</meter>
+          <label for="sales-thu">Thursday <span aria-hidden="true">10</span></label>
+          <meter id="sales-thu" min="0" max="30" value="10">10</meter>
+          <label for="sales-fri">Friday <span aria-hidden="true">20</span></label>
+          <meter id="sales-fri" min="0" max="30" value="20">20</meter>
+          <label for="sales-sat">Saturday <span aria-hidden="true">30</span></label>
+          <meter id="sales-sat" min="0" max="30" value="30">30</meter>
+          <label for="sales-sun">Sunday <span aria-hidden="true">15</span></label>
+          <meter id="sales-sun" min="0" max="30" value="15">15</meter>
+        </figure>
+
+        <section class="activity-panel" aria-labelledby="activity">
+          <h2 id="activity">Recent activity</h2>
+          <ol class="activity-list">
+            <li><time datetime="14:45">2:45 pm</time> · Priya paid ₹1,000 for CHN-105.</li>
+            <li><time datetime="14:30">2:30 pm</time> · Arun booked CHN-104. Payment pending.</li>
+            <li><time datetime="14:10">2:10 pm</time> · Kavin received a ₹1,000 refund for CHN-102.</li>
+          </ol>
+        </section>
+      </div>
+
+      <section class="bookings-panel" aria-labelledby="bookings">
+        <h2 id="bookings">Recent Bookings</h2>
+        <div class="table-scroll" role="region" aria-labelledby="bookings" tabindex="0">
+          <table aria-labelledby="bookings">
+            <thead>
+              <tr>
+                <th scope="col">Booking ID</th>
+                <th scope="col">Customer</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Payment status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">CHN-105</th>
+                <td>Priya</td>
+                <td>₹1,000</td>
+                <td><span class="status-paid">Paid</span></td>
+              </tr>
+              <tr>
+                <th scope="row">CHN-104</th>
+                <td>Arun</td>
+                <td>₹1,000</td>
+                <td><span class="status-paid">Paid</span></td>
+              </tr>
+              <tr>
+                <th scope="row">CHN-103</th>
+                <td>Meena</td>
+                <td>₹500</td>
+                <td><span class="status-paid">Paid</span></td>
+              </tr>
+              <tr>
+                <th scope="row">CHN-102</th>
+                <td>Shalini</td>
+                <td>₹1,000</td>
+                <td><span class="status-paid">Paid</span></td>
+              </tr>
+              <tr>
+                <th scope="row">CHN-101</th>
+                <td>Emaya</td>
+                <td>₹1,000</td>
+                <td><span class="status-paid">Paid</span></td>
+              </tr>
+              <tr>
+                <th scope="row">CHN-100</th>
+                <td>Nila</td>
+                <td>₹500</td>
+                <td><span class="status-paid">Paid</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="dashboard-footer">
+      <small>Dashboard by Emay</small>
+      <a href="#overview">Back to overview</a>
+    </footer>
+  </body>
+</html>
